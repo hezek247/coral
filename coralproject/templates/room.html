@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1 class="hotel-header">{{hotels.name}}</h1>
+{%if not rooms%}
+<h3>No rooms yet</h3>
+{%else%}
+<div class="room-container" id="room-hotel" >
+  {% for room in rooms %}
+  <a href="{% url 'booking' room.id %}" class="room-wrapper">
+    <div class="room-details">
+
+      <!-- Image block -->
+      <div class="image-wrapper">
+        {% if room.pics %}
+          <img src="{{ room.pics.url }}" alt="room-pic">
+        {% else %}
+          <p>Room pic</p>
+        {% endif %}
+      </div>
+
+      <!-- Content block (Handles layout padding & layout gap spacing) -->
+      <div class="room-content">
+
+        <!-- Top header line for title and badge -->
+        <div class="room-header ">
+          <span class="room-number text-parameter">{{ room.name }}</span>
+
+          <!-- Condition dynamically switches the status badge modifier class -->
+          <span class="status-badge {% if room.status == 'Booked' %}booked{% else %}open{% endif %}">
+            {{ room.status }}
+          </span>
+        </div>
+
+        <!-- Price line -->
+        <div class="price-row">
+          Price: <span class="price-value text-parameter">${{ room.price }}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{%endif%}
+<!-- <script>
+  const container = document.getElementById('room-hotel');
+  window.addEventListener("scroll",() => {
+      const h = document.body.scrollWidth;
+      const max = h-innerHeight;
+      const pct = scrollX/max*100;
+      container.style.width = pct + "%";
+    });
+</script> -->
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% for hotel in hotels %}
+<a href="{% url 'room' hotel.id %} "><p>{{hotel.name}}</p></a>
+{% endfor %}
+{% endblock %}
